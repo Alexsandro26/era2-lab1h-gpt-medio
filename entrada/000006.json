@@ -1,0 +1,27 @@
+{
+  "sessao": "5997f4cf28cf4240b29f126f9df6ba20",
+  "revisao": "R0",
+  "efetivo": "2026-06-06T12:00",
+  "registros": [
+    "📌 11:40 | iniciativa | LAB-N01 | LAB-PC01 | - | INI-N01 | oferecida | Convidou Alex a acompanhar a devolução do estojo",
+    "📌 11:40 | consequência | LAB-N03 | - | - | Ajustou a temperatura de uma bebida com um toque no copo durante o atendimento",
+    "📌 11:41 | decisão | Alex | LAB-N01 | T1/A | Aceitou acompanhar Rafa",
+    "📌 11:46 | novo | mundo | - | - | LAB-N04 | Tati | Colega de corrida de Rafa Lima, recebeu de volta o estojo de fones",
+    "📌 11:46 | local | Alex | LAB-N01 | T1/A | LAB-LOC02 | Orla de Maceió | LAB-PC01,LAB-N01,LAB-N04",
+    "📌 11:46 | iniciativa | LAB-N01 | LAB-PC01,LAB-N04 | - | INI-N01 | encerrou | Devolveu o estojo a Tati",
+    "📌 11:46 | consequência | mundo | - | - | Um patinador manteve uma pequena esfera de água suspensa sobre a mão",
+    "📌 11:47 | decisão | Alex | LAB-N01 | T2/B | Brincou sobre os esquecimentos de Rafa",
+    "📌 11:51 | presença | mundo | - | - | LAB-N01 | não",
+    "📌 11:51 | presença | mundo | - | - | LAB-N04 | não",
+    "📌 11:52 | contato | LAB-N02 | LAB-PC01 | - | audio | Apresentou oportunidade profissional para hoje às 13h30",
+    "📌 11:52 | oferta | LAB-N02 | LAB-PC01 | - | LAB-AG03 | INI-N02",
+    "📌 11:53 | decisão | Alex | LAB-N02 | T3/A | Demonstrou interesse, mas pediu outro horário para preservar o compromisso confirmado",
+    "📌 12:00 | contato | LAB-N02 | LAB-PC01 | - | mensagem | Vai consultar se existe outro horário; ainda não há confirmação"
+  ],
+  "resumo": "Alex acompanhou Rafa Lima até a orla, conheceu Tati e observou manifestações cotidianas de habilidades. Rafa e Tati seguiram juntas; Alex está sozinho na orla ao meio-dia.\nRafa Melo ofereceu oportunidade profissional, mas Alex pediu outro horário sem cancelar seu compromisso das 13h às 14h. Aguarda resposta definitiva.",
+  "respostas": {
+    "1": "A",
+    "2": "B",
+    "3": "A"
+  }
+}
