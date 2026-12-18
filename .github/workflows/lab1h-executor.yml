@@ -1,0 +1,71 @@
+# MODELO INERTE. Instalar em controle somente após autorização.
+name: LAB-1H executor
+on:
+  workflow_run:
+    workflows: ['LAB-1H pedido']
+    types: [completed]
+    branches: [pedidos]
+  workflow_dispatch:
+    inputs:
+      operacao:
+        description: Operação do LAB-1H
+        type: choice
+        options: [sincronizar, iniciar]
+        default: sincronizar
+permissions: {}
+concurrency:
+  group: lab1h-${{ github.repository_id }}
+  cancel-in-progress: false
+jobs:
+  blocos:
+    if: >-
+      github.ref == 'refs/heads/controle' &&
+      ((github.event_name == 'workflow_dispatch' &&
+        (inputs.operacao == 'sincronizar' ||
+         (inputs.operacao == 'iniciar' && github.actor == github.repository_owner))) ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'pedidos' &&
+        github.event.workflow_run.head_repository.id == github.event.repository.id &&
+        github.event.workflow_run.path == '.github/workflows/lab1h-pedidos.yml'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: lab-executor
+    steps:
+      - name: Validar configuração confiável
+        env:
+          LAB_CODE_SHA: ${{ vars.LAB_CODE_SHA }}
+          LAB_STATE_REPO: ${{ vars.LAB_STATE_REPO }}
+        run: |
+          [[ "$LAB_CODE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$LAB_STATE_REPO" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]]
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ vars.LAB_STATE_REPO }}
+          ref: ${{ vars.LAB_CODE_SHA }}
+          token: ${{ secrets.LAB_STATE_TOKEN }}
+          persist-credentials: false
+          path: motor
+      - name: Processar fila por bloco
+        working-directory: motor
+        env:
+          LAB_OPERATION: ${{ inputs.operacao || 'sincronizar' }}
+          LAB_PROFILE: ${{ vars.LAB_PROFILE }}
+          LAB_PUBLIC_BOX: ${{ vars.LAB_PUBLIC_BOX }}
+          LAB_CODE_SHA: ${{ vars.LAB_CODE_SHA }}
+          LAB_STATE_REPO: ${{ vars.LAB_STATE_REPO }}
+          LAB_STATE_TOKEN: ${{ secrets.LAB_STATE_TOKEN }}
+          LAB_BOX_TOKEN: ${{ secrets.LAB_BOX_TOKEN }}
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$LAB_CODE_SHA"
+          umask 077
+          args=()
+          case "$LAB_PUBLIC_BOX" in
+            sonda) args+=(--caixa-publica) ;;
+            jogo) args+=(--caixa-publica --jogo-publico) ;;
+            "") ;;
+            *) exit 2 ;;
+          esac
+          python3 -m rpg_engine.era2.actions_mailbox "$LAB_OPERATION" "${args[@]}" --perfil "$LAB_PROFILE" \
+            --caixa "https://github.com/$GITHUB_REPOSITORY" --estado-remoto "https://github.com/$LAB_STATE_REPO"
